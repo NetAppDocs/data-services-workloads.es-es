@@ -88,7 +88,7 @@ Programa instantáneas locales para realizar copias de seguridad eficaces y rest
 
 * *Instantáneas consistentes con las aplicaciones*
 +
-En entornos de bases de datos, utiliza instantáneas consistentes con las aplicaciones con NetApp SnapCenter para obtener instantáneas precisas y fiables de los datos de tus volúmenes en un momento concreto. Esto ayuda a que tus aplicaciones funcionen sin problemas y a que tus datos estén protegidos. SnapCenter facilita las copias de seguridad y te ayuda a restaurar los datos de forma rápida y correcta, lo que reduce el tiempo de inactividad y protege tus cargas de trabajo más importantes.
+En entornos de bases de datos, usa instantáneas consistentes con las aplicaciones con NetApp SnapCenter para obtener instantáneas precisas y fiables de los datos de tus volúmenes en un momento concreto. Esto te ayuda a mantener tus aplicaciones funcionando sin problemas y tus datos protegidos. SnapCenter facilita las copias de seguridad y te ayuda a restaurar los datos de forma rápida y correcta, lo que reduce el tiempo de inactividad y protege tus cargas de trabajo más importantes. Protege los volúmenes de datos de SAP HANA con instantáneas consistentes con las aplicaciones, usando el plug-in de SnapCenter para SAP HANA o instantáneas de datos de SAP HANA.
 
 * *Replicación interregional*
 +
@@ -114,6 +114,14 @@ Workload Factory recomienda conectar los hosts al nodo de conmutación por error
 +
 Configura la política de snapshot en "None" para los volúmenes de SAP HANA, MySQL y PostgreSQL para reducir los costes de almacenamiento y mejorar el rendimiento de los datos activos de la base de datos.
 
+* *Implementación en una única zona de disponibilidad*
++
+Coloca los volúmenes de datos y de registros de SAP HANA en un sistema de archivos Single-AZ. La implementación en la Availability Zone la determina el sistema de archivos que contiene el volumen.
+
+* *Número de volúmenes*
++
+Reduce el número de volúmenes en el sistema de archivos o deja de añadir más antes de que el sistema de archivos alcance su límite de volúmenes. Kubernetes no puede crear nuevos volúmenes persistentes una vez alcanzado el límite.
+
 
 
 
@@ -126,6 +134,10 @@ La seguridad enfatiza la protección de datos, sistemas y activos mediante evalu
 * *Protección contra el ransomware (ARP/IA)*
 +
 NetApp Autonomous Ransomware Protection with AI (ARP/AI) te ayuda a proteger tus volúmenes de las amenazas de ransomware. Workload Factory recomienda habilitar ARP/AI para todos los volúmenes.
+
+* *Protección contra el ransomware para SAP HANA*
++
+Desactiva ARP/AI en los volúmenes de datos y de registro de SAP HANA y protégelos con instantáneas a prueba de manipulaciones de SnapCenter. ARP/AI puede permanecer activado en `/hana/shared`.
 
 * *Acceso no autorizado a un volumen iSCSI*
 +
@@ -154,7 +166,7 @@ Activa la gestión automática de la capacidad para garantizar periódicamente q
 
 * *Espacio libre para el volumen*
 +
-Mantén la utilización del volumen por debajo del 80 % para evitar posibles problemas de lectura/escritura en las aplicaciones. Puedes aumentar la capacidad manualmente o mediante el crecimiento automático de volúmenes.
+Mantén la utilización del volumen por debajo del 80 % para evitar posibles impactos de lectura/escritura en las aplicaciones. Puedes aumentar la capacidad manualmente o con crecimiento automático de volúmenes. Para los volúmenes que respaldan volúmenes persistentes de Kubernetes, amplía el PVC o usa una política de Trident Autogrow en lugar de cambiar el tamaño del volumen en el almacenamiento.
 
 * *FlexCache modo de escritura*
 +
@@ -184,6 +196,18 @@ Configura el Thin-Provisioning para los volúmenes de FSx for ONTAP que alojan i
 +
 Configura los sistemas de archivos FSx for ONTAP con la conectividad de AWS Transform MGN (MGN) y la configuración de autenticación de la API necesarias antes de usarlos con AWS MGN.
 
+* *máquina virtual de almacenamiento dedicada para Kubernetes*
++
+Utiliza una máquina virtual de almacenamiento dedicada para las cargas de trabajo de Kubernetes. Mantener el almacenamiento de Kubernetes separado facilita su gestión, simplifica la configuración de políticas y ayuda a garantizar que los ajustes de almacenamiento sean coherentes.
+
+* *Utiliza Trident para los volúmenes persistentes de Kubernetes*
++
+Aprovisiona volúmenes persistentes de Kubernetes con NetApp Trident para que Kubernetes gestione todo el ciclo de vida del volumen.
+
+* *Máquina virtual de almacenamiento dedicada para SAP HANA*
++
+Utiliza una máquina virtual de almacenamiento dedicada a SAP HANA para que las operaciones de E/S de HANA permanezcan separadas de otras cargas de trabajo.
+
 * *Haz coincidir el SO del igroup con el del host*
 +
 Asegúrate de que el sistema operativo del grupo iniciador (igroup) coincida con el del host para evitar problemas de E/S o de rendimiento.
@@ -199,7 +223,7 @@ La optimización de costes te ayuda a obtener el máximo valor para tu negocio m
 
 * *Nivel de datos inactivos*
 +
-Activa la organización en niveles de los datos fríos para reducir la utilización del nivel de almacenamiento SSD. Aplica una política de organización en niveles a todos los volúmenes destinados al almacenamiento general de datos. Para los volúmenes de base de datos que no sean volúmenes primarios de SAP HANA, activa la organización en niveles de los datos fríos cuando corresponda. FSx for ONTAP analiza continuamente los datos en busca de datos fríos y los mueve al nivel de pool de capacidad sin interrupciones.
+Habilita la organización por niveles de datos fríos para reducir la utilización del nivel de almacenamiento SSD. Aplica una política de organización por niveles a todos los volúmenes centrados en el almacenamiento general de datos. Para los volúmenes de bases de datos que no sean volúmenes primarios de SAP HANA, habilita la organización por niveles de datos fríos cuando corresponda. Usa la política de organización por niveles "None" para los volúmenes de datos, registros y compartidos de SAP HANA para que los datos activos de la base de datos permanezcan en el almacenamiento de alto rendimiento. FSx for ONTAP analiza continuamente los datos en busca de datos fríos y los mueve al nivel del pool de capacidad sin interrupciones.
 
 * *Eficiencia en el almacenamiento*
 +
@@ -211,11 +235,11 @@ Elimina todas las copias de seguridad creadas manualmente para los volúmenes qu
 
 * *Caducidad de la instantánea*
 +
-Elimina las instantáneas antiguas o creadas manualmente que ya no necesites. Eliminarlas puede reducir los costes y el desorden, especialmente si no son necesarias para tu SLA o para tus necesidades de recuperación.
+Elimina las instantáneas antiguas o creadas manualmente que ya no necesites. Eliminarlas puede reducir los costes y el desorden, sobre todo si no son necesarias para tu SLA o tus necesidades de recuperación. En el caso de las instantáneas de volúmenes de Kubernetes, elimina VolumeSnapshot en Kubernetes para que Kubernetes y el almacenamiento permanezcan sincronizados.
 
 * *Dispositivos de bloque inactivos*
 +
-Después de que un dispositivo de bloques no se use durante siete días, archiva los datos del dispositivo de bloques o elimina el dispositivo de bloques sin usar para reducir costes.
+Si un dispositivo de bloques lleva siete días sin utilizarse, archiva los datos del dispositivo de bloques o elimina el dispositivo de bloques no utilizado para reducir costes. En el caso de los dispositivos de bloques que respaldan volúmenes persistentes de Kubernetes, archiva los datos o elimina los volúmenes persistentes en Kubernetes.
 
 * *Capacidad de SSD sobreaprovisionada*
 +
@@ -223,7 +247,11 @@ El exceso de capacidad de SSD supone un coste innecesario. Reduce el nivel de SS
 
 * *Volúmenes NAS inactivos*
 +
-Cuando un volumen NAS lleve 31 días sin utilizarse, archiva los datos en el nivel del pool de capacidad o elimina el volumen NAS no utilizado para reducir costes.
+Si un volumen NAS lleva 31 días sin utilizarse, archiva los datos en el nivel de capacity pool o elimina el volumen NAS no utilizado para reducir costos. En el caso de los volúmenes que respaldan volúmenes persistentes de Kubernetes, archiva los datos o elimina los volúmenes persistentes en Kubernetes.
+
+* *Modelo de aprovisionamiento Trident*
++
+Utiliza el aprovisionamiento Trident NAS Economy para entornos de Kubernetes a gran escala a fin de mejorar la eficiencia del almacenamiento y reducir la sobrecarga de la gestión de volúmenes.
 
 * *Limpieza de clones*
 +
@@ -253,6 +281,30 @@ Reequilibra tus volúmenes FlexVol para mejorar la eficiencia. Después de escal
 * *Gestión de espacio del volumen*
 +
 Activa la gestión coordinada del espacio de los volúmenes para reducir el riesgo de que un volumen se quede sin espacio. Sin ella, un crecimiento inesperado de los datos o de las instantáneas puede llenar un volumen y provocar errores de escritura y afectar a las aplicaciones.
+
+* *política de calidad de servicio (QoS) para volúmenes persistentes de Kubernetes*
++
+Utiliza políticas de calidad de servicio (QoS) para los volúmenes persistentes de Kubernetes, de modo que ninguna carga de trabajo consuma demasiado almacenamiento y el rendimiento de las aplicaciones se mantenga constante.
+
+* *Tamaño máximo de transferencia TCP de NFS*
++
+Configura el tamaño máximo de transferencia TCP de NFS en `262144` en las máquinas virtuales de almacenamiento que sirven SAP HANA.
+
+* *Máquinas virtuales de almacenamiento independientes para los volúmenes de datos y de registros*
++
+Sirve los volúmenes de datos y registros de SAP HANA desde máquinas virtuales de almacenamiento independientes. No supone ningún coste adicional.
+
+* *Estilo de volumen*
++
+Utiliza volúmenes FlexVol para los datos, los registros y los recursos compartidos de SAP HANA.
+
+* *Volúmenes dedicados*
++
+Crea volúmenes independientes para los datos, el registro y los recursos compartidos de SAP HANA. `/hana/data` y `/hana/log` necesitan cada uno su propio volumen. `/hana/shared` y `/usr/sap` pueden compartir un volumen.
+
+* *Ubicación de la subred*
++
+Implementa la instancia de EC2 que ejecuta SAP HANA en la misma subred que el sistema de archivos que contiene el volumen (la subred preferida del sistema de archivos).
 
 
 
