@@ -1,0 +1,57 @@
+---
+sidebar: sidebar 
+permalink: oci/manage-snapshot-policy.html 
+keywords: assign snapshot policy, change snapshot policy, remove snapshot policy, snapshot policies, snapshot schedule, oci nss volume, oci nss, oracle cloud infrastructure 
+summary: Asigna una política de snapshots a un volumen de OCI NetApp Storage Service, o quita una, en NetApp Workload Factory para que el sistema cree snapshots programadas del volumen. 
+---
+= Gestiona las políticas de snapshots para los volúmenes de OCI NetApp Storage Service
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+Asigna una política de instantáneas a un volumen de Oracle Cloud Infrastructure NetApp Storage Service (OCI NSS) en NetApp Workload Factory para crear instantáneas programadas del volumen. Una política de instantáneas define cómo el sistema crea instantáneas para un volumen.
+
+Las políticas de Snapshot para los volúmenes de un grupo de almacenamiento NSS de OCI se gestionan a nivel de la máquina virtual de almacenamiento.
+
+
+
+[[assign-a-snapshot-policy-to-a-volume]]
+== Asignar una política de SnapVault a un volumen
+
+Puedes asignar una política de SnapVault a un único volumen para crear instantáneas programadas para dicho volumen.
+
+.Antes de empezar
+* Debes link:add-credentials-oci.html["conceder credenciales con la política de permisos _operations and remediation_"^] en Workload Factory.
+* Debes asociar un enlace para asignar una política de snapshot. link:create-link.html["Aprende cómo asociar un enlace existente o crear y asociar un nuevo enlace"^]. Una vez que hayas asociado el enlace, vuelve a esta tarea.
+
+
+[[assign-snapshot-policy]]
+.Pasos
+. Inicia sesión en link:https://console.netapp.com["NetApp Console"^].
+. Selecciona el menú image:workloads-menu-icon.png["El icono del menú hamburguesa se utiliza para ir a Workloads, la opción del menú de Workload Factory"], *Workloads* > *Volumes explorer* > *OCI NetApp Storage Service*.
+. Selecciona el menú de acciones del volumen al que quieras asignar una política de snapshots.
+. Selecciona *Acciones avanzadas* y luego selecciona *Asignar política de instantáneas*.
+. En el cuadro de diálogo «Asignar política de snapshot», selecciona la política de snapshot que deseas asignar al volumen y revisa la programación de la política.
+. Selecciona *Assign*.
+
+
+.Resultado
+La política de SnapVault se asigna al volumen.
+
+
+
+[[remove-a-snapshot-policy-from-a-volume]]
+== Eliminar una política de SnapVault de un volumen
+
+Elimina una política de instantáneas de un volumen cuando ya no quieras instantáneas programadas del volumen.
+
+.Pasos
+. Sigue los pasos para <<assign-snapshot-policy,asignar una política de Snapshot a un volumen>> hasta que abras el cuadro de diálogo Assign snapshot policy.
+. En el cuadro de diálogo «Asignar política de SnapVault», selecciona *Ninguna* para eliminar la política de SnapVault.
+. Selecciona *Assign*.
+
+
+.Resultado
+La política de SnapVault se elimina del volumen.

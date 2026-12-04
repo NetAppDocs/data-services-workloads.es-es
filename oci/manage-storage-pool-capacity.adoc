@@ -1,0 +1,79 @@
+---
+sidebar: sidebar 
+permalink: oci/manage-storage-pool-capacity.html 
+keywords: adjust capacity, adjust ssd capacity, increase storage pool capacity, decrease storage pool capacity, automatic capacity management, inodes, automatic inode management, oci nss, oracle cloud infrastructure 
+summary: Ajusta la capacidad de almacenamiento SSD de un pool de almacenamiento del servicio de almacenamiento NetApp de Oracle Cloud Infrastructure y activa la gestión automática de nodos de información en NetApp Workload Factory. 
+---
+= Gestionar la capacidad de almacenamiento y los nodos de información del pool de almacenamiento NSS de OCI en NetApp Workload Factory
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+Ajusta la capacidad de almacenamiento SSD de un grupo de almacenamiento de Oracle Cloud Infrastructure NetApp Storage Service (OCI NSS) en NetApp Workload Factory para adaptarla a las necesidades de las cargas de trabajo con conjuntos de trabajo activos variables. Aumenta la capacidad cuando el uso supere tu umbral o redúcela para ahorrar dinero cuando no necesites los conjuntos de trabajo. También puedes habilitar la gestión automática de nodos de información para aumentar el número de nodos de información por volumen hasta el límite permitido.
+
+
+
+[[adjust-storage-pool-capacity-manually]]
+== Ajustar manualmente la capacidad del pool de almacenamiento
+
+Con la capacidad elástica de los grupos de almacenamiento, puedes ajustar dinámicamente la capacidad de tus grupos de almacenamiento para adaptarla a las necesidades de tus cargas de trabajo.
+
+.Antes de empezar
+* Debes link:add-credentials-oci.html["conceder credenciales con la política de permisos _operations and remediation_"^] en Workload Factory para completar esta tarea.
+
+
+.Pasos
+. Inicia sesión en link:https://console.netapp.com["NetApp Console"^].
+. Selecciona el menú image:workloads-menu-icon.png["El icono del menú hamburguesa se utiliza para ir a Workloads, la opción del menú de Workload Factory"], *Workloads* > *Storage* > *OCI NetApp Storage Service*.
+. Selecciona el menú de acciones del grupo de almacenamiento cuya capacidad desees ajustar y, a continuación, selecciona *Manage*.
+. En «Información y configuraciones», pasa el cursor por encima de la fila *Distribución de la capacidad* y selecciona el icono del lápiz.
+. En el cuadro de diálogo *Ajustar capacidad del SSD*, introduce un número en el campo *Capacidad asignada*.
+. Selecciona la unidad de la capacidad aprovisionada.
+. Selecciona *Aplicar*.
+
+
+.Resultado
+La capacidad de SSD del grupo de almacenamiento se ajusta al nuevo valor.
+
+
+
+[[enable-inode-management]]
+== Habilitar la gestión de nodo de información
+
+Activa la gestión automática de nodos de información para aumentar el número de nodos de información (archivos) por volumen hasta el límite permitido.
+
+Solo una cuenta puede gestionar estas funciones.
+
+.Acerca de esta tarea
+Workload Factory analiza el grupo de almacenamiento OCI NSS cada 30 minutos para verificar los nodos de información de volumen disponibles y comprobar si es necesario añadir nodos de información incrementales. El recuento aumenta en función de los umbrales de gestión automática de nodos de información.
+
+.Antes de empezar
+Antes de empezar, ten en cuenta lo siguiente:
+
+* Debes link:add-credentials-oci.html["conceder credenciales con la política de permisos _operations and remediation_"^] en Workload Factory para completar esta tarea.
+* Para gestionar automáticamente los nodos de información del volumen, debes asociar un enlace. link:create-link.html["Aprende cómo asociar un enlace existente o crear y asociar un nuevo enlace"^]. Después de asociar el enlace, vuelve a esta tarea.
+
+
+.Pasos
+. Inicia sesión en link:https://console.netapp.com["NetApp Console"^].
+. Selecciona el menú image:workloads-menu-icon.png["El icono del menú hamburguesa se utiliza para ir a Workloads, la opción del menú de Workload Factory"], *Workloads* > *Storage* > *OCI NetApp Storage Service*.
+. Selecciona el menú de acciones del grupo de almacenamiento para el que deseas habilitar la gestión automática de nodos de información y, a continuación, selecciona *Manage*.
+. En «Información y configuraciones», coloca el cursor sobre la fila *Gestión automática de nodos de información* y selecciona el icono del lápiz.
+. En el cuadro de diálogo *Gestión automática de nodos de información*, introduce lo siguiente:
++
+.. *Aumento del umbral*: introduce el porcentaje máximo de aumento del número de nodos de información (archivos) por volumen.
+.. *Aumento incremental*: introduce el porcentaje para aumentar de forma incremental el número de nodos de información (archivos).
+
+
+. Selecciona *Aplicar*.
+
+
+.Resultado
+La gestión automática de nodos de información está habilitada para el grupo de almacenamiento.
+
+.Información relacionada
+* link:add-credentials-oci.html["Agregar credenciales OCI"]
+* link:create-link.html["Conéctate a un sistema OCI NSS con un enlace"]
+

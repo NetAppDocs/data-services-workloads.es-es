@@ -1,0 +1,71 @@
+---
+sidebar: sidebar 
+permalink: oci/manage-volume-capacity.html 
+keywords: volume size, adjust volume capacity, volume autogrow, set volume autogrow, manage volume capacity, oci nss volume, oci nss, oracle cloud infrastructure 
+summary: Ajusta manualmente el tamaño del volumen de OCI NetApp Storage Service o activa el crecimiento automático de volúmenes en NetApp Workload Factory. 
+---
+= Gestiona la capacidad de los volúmenes de OCI NetApp Storage Service en NetApp Workload Factory
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+Ajusta la capacidad del volumen del servicio de almacenamiento Oracle Cloud Infrastructure NetApp (OCI NSS) en NetApp Workload Factory a medida que cambien tus necesidades. Aumenta o reduce el tamaño del volumen manualmente, o activa el crecimiento automático de volúmenes para que Workload Factory gestione la capacidad por ti.
+
+
+
+[[set-volume-autogrow]]
+== Configurar el crecimiento automático de volúmenes
+
+Activa la función de crecimiento automático de volúmenes para que Workload Factory gestione la capacidad del volumen por ti. Puedes desactivarla en cualquier momento.
+
+
+NOTE: El crecimiento automático de volúmenes no es compatible con los volúmenes iSCSI.
+
+.Antes de empezar
+* Debes link:add-credentials-oci.html["conceder credenciales con la política de permisos _operations and remediation_"^] en Workload Factory.
+* Para habilitar el crecimiento automático de volúmenes, debes asociar un enlace. link:create-link.html["Aprende cómo asociar un enlace existente o crear y asociar un nuevo enlace"^]. Después de asociar el enlace, vuelve a esta tarea.
+
+
+.Pasos
+. Inicia sesión en link:https://console.netapp.com["NetApp Console"^].
+. Selecciona el menú image:workloads-menu-icon.png["El icono del menú hamburguesa se utiliza para ir a Workloads, la opción del menú de Workload Factory"], *Cargas de trabajo* > *Explorador de volúmenes*.
+. Selecciona el menú de acciones del volumen que quieras modificar.
+. Selecciona *Acciones básicas* y luego *Configurar el crecimiento automático de volúmenes*.
+. En el cuadro de diálogo «Configurar crecimiento automático de volúmenes», activa la opción de crecimiento automático de volúmenes para que la capacidad del volumen se amplíe automáticamente hasta que alcance el tamaño máximo. Esta función se adapta al aumento del uso de datos, lo que garantiza un funcionamiento ininterrumpido.
++
+Especifica el tamaño máximo de crecimiento del volumen y la unidad. El tamaño máximo de crecimiento no puede ser inferior al tamaño actual del volumen.
+
+. Selecciona *Aplicar*.
+
+
+
+
+[[adjust-volume-capacity-manually]]
+== Ajusta manualmente la capacidad de volumen
+
+Puedes ajustar la capacidad de un volumen aumentando o reduciendo el tamaño aprovisionado del volumen.
+
+En el caso de un LUN iSCSI, al aumentar el tamaño del volumen también aumenta el tamaño del LUN del host. Después de aumentar la capacidad del volumen, sigue el procedimiento indicado por el sistema operativo del host para detectar el nuevo tamaño del LUN y ampliar su sistema de archivos.
+
+La reducción del tamaño de un volumen solo es compatible con volúmenes NFS y SMB/CIFS.
+
+.Antes de empezar
+* Debes link:add-credentials-oci.html["conceder credenciales con la política de permisos _operations and remediation_"^] en Workload Factory.
+* Para ajustar la capacidad del volumen, debes asociar un enlace. link:create-link.html["Aprende cómo asociar un enlace existente o crear y asociar un nuevo enlace"^]. Después de asociar el enlace, vuelve a esta tarea.
+
+
+.Pasos
+. Inicia sesión en link:https://console.netapp.com["NetApp Console"^].
+. Selecciona el menú image:workloads-menu-icon.png["El icono del menú hamburguesa se utiliza para ir a Workloads, la opción del menú de Workload Factory"], *Cargas de trabajo* > *Explorador de volúmenes*.
+. Selecciona el menú de acciones del volumen que quieras modificar.
+. Selecciona *Acciones básicas* y, a continuación, *Ajustar la capacidad del volumen*.
+. En el cuadro de diálogo «Ajustar capacidad de volumen», configura la *capacidad asignada* y la unidad.
+. Selecciona *Ajustar* para aplicar los cambios.
+
+
+.Información relacionada
+* link:manage-storage-pool-capacity.html["Gestionar la capacidad de almacenamiento y los nodos de información del grupo de almacenamiento NSS de OCI"]
+* link:manage-volume-settings.html["Gestionar la configuración de los volúmenes NSS de OCI"]
+

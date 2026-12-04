@@ -1,0 +1,38 @@
+---
+sidebar: sidebar 
+permalink: oci/clone-volume.html 
+keywords: clone volume, clone, clone data, flexclone, oci nss volume, oci nss, oracle cloud infrastructure 
+summary: Clona un volumen de OCI NetApp Storage Service en NetApp Workload Factory para crear una copia de lectura/escritura del volumen original para pruebas. 
+---
+= Clonar un volumen de OCI NetApp Storage Service en NetApp Workload Factory
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+Clona un volumen de Oracle Cloud Infrastructure NetApp Storage Service (OCI NSS) en NetApp Workload Factory para crear una copia de lectura/escritura del volumen original para realizar pruebas.
+
+El clon refleja el estado actual de los datos en un momento específico. También puedes usar clones para dar a otros usuarios acceso a los datos sin darles acceso a los datos de producción.
+
+.Acerca de esta tarea
+La clonación de volúmenes utiliza la tecnología FlexClone.
+
+La clonación de un volumen crea un volumen de lectura/escritura con referencias a instantáneas del volumen primario. La creación del clon se realiza en cuestión de segundos. Los datos clonados no residen en el clon del volumen, sino en el volumen primario. Cualquier dato nuevo que se escriba en el volumen tras la creación del clon reside en el clon.
+
+Para que un volumen clonado contenga todos los datos del volumen primario y cualquier dato nuevo añadido al clon tras su creación, debes link:split-cloned-volume.html["separa el clon"] del volumen primario. Además, no puedes eliminar un volumen primario si tiene un clon. Separa el clon antes de eliminar el volumen primario.
+
+.Antes de empezar
+Debes link:add-credentials-oci.html["conceder credenciales con la política de permisos de _creación y eliminación_"^] en Workload Factory.
+
+.Pasos
+. Inicia sesión en link:https://console.netapp.com["NetApp Console"^].
+. Selecciona el menú image:workloads-menu-icon.png["El icono del menú hamburguesa se utiliza para ir a Workloads, la opción del menú de Workload Factory"], *Workloads* > *Volumes explorer* > *OCI NetApp Storage Service*.
+. Selecciona el menú de acciones del volumen que deseas clonar.
+. Selecciona *Acciones de protección de datos* y luego *Clonar volumen*.
+. En el cuadro de diálogo Clonar volumen, introduce un nombre para el clon del volumen.
+. Selecciona *Clonar*.
+
+
+.Resultado
+El clon de volumen aparece en el Explorador de volúmenes.

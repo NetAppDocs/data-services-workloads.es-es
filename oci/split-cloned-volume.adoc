@@ -1,0 +1,46 @@
+---
+sidebar: sidebar 
+permalink: oci/split-cloned-volume.html 
+keywords: split clone volume, split cloned volume, flexclone, flexvol volume, oci nss volume, oci nss, oracle cloud infrastructure 
+summary: Separa un OCI NetApp Storage Service FlexVol volume clonado de su volumen primario en NetApp Workload Factory para convertir el clon en un FlexVol volume normal de lectura/escritura. 
+---
+= Dividir un volumen clonado de OCI NetApp Storage Service en NetApp Workload Factory
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+Divide un volumen clonado de Oracle Cloud Infrastructure NetApp Storage Service (OCI NSS) FlexVol de su volumen primario para convertir el clon en un volumen normal de lectura/escritura FlexVol en NetApp Workload Factory.
+
+Se puede acceder a los datos en el clon y en el volumen primario durante la división. El proceso de división solo actualiza los metadatos y requiere un mínimo de E/S. No se copia ningún bloque de datos.
+
+.Acerca de esta tarea
+Estas condiciones se aplican a la división de clones:
+
+* No puedes crear nuevas instantáneas del volumen FlexClone durante la operación de división.
+* No puedes separar un volumen FlexClone de su volumen primario si el volumen FlexClone forma parte de una relación de protección de datos.
+* Si pones el volumen FlexClone fuera de línea durante la división, la operación de división se suspende. Cuando vuelves a poner el volumen FlexClone en línea, la operación de división se reanuda.
+* Después de la división, tanto el volumen primario FlexVol como el clon requieren la asignación completa de espacio determinada por sus garantías de volumen.
+* Después de separar un volumen FlexClone de su volumen primario, no podrás volver a unirlos.
+
+
+.Antes de empezar
+Cumple estos requisitos antes de dividir un volumen clonado:
+
+* Debes link:add-credentials-oci.html["conceder credenciales con la política de permisos _operations and remediation_"^] en Workload Factory.
+* Para dividir un volumen clonado, debes asociar un enlace. link:create-link.html["Aprende cómo asociar un enlace existente o crear y asociar un nuevo enlace"^]. Después de asociar el enlace, vuelve a esta tarea.
+* El volumen FlexClone debe estar en línea cuando comience la operación de división.
+* El volumen primario debe estar en línea para que la división se realice correctamente.
+
+
+.Pasos
+. Inicia sesión en link:https://console.netapp.com["NetApp Console"^].
+. Selecciona el menú image:workloads-menu-icon.png["El icono del menú hamburguesa se utiliza para ir a Workloads, la opción del menú de Workload Factory"], *Workloads* > *Volumes explorer* > *OCI NetApp Storage Service*.
+. Selecciona el menú de acciones del volumen clonado que deseas dividir.
+. Selecciona *Acciones de protección de datos* y, a continuación, *Dividir volumen clonado*.
+. En el cuadro de diálogo «Dividir volumen», confirma la división.
+
+
+.Resultado
+El volumen clonado se separa de su volumen primario y aparece en Volumes explorer como un FlexVol volume normal.
